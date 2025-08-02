@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Campus Bites</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #FF6B6B;
+            --secondary-color: #FFD166;
+            
+            /* Light Theme */
+            --bg-body: #f9fafb;
+            --bg-card: #FFFFFF;
+            --text-primary: #2C3E50;
+            --text-muted-light: #6c757d;
+            --border-color: #dee2e6;
+            --navbar-bg: #FFFFFF;
+            --shadow-color: rgba(0,0,0,0.08);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme */
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-primary: #ECF0F1;
+            --text-muted-light: #a0a0a0;
+            --border-color: #444;
+            --navbar-bg: #1e1e1e;
+            --shadow-color: rgba(255,255,255,0.05);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar {
+            background-color: var(--navbar-bg) !important;
+            box-shadow: 0 2px 10px var(--shadow-color);
+        }
+        .navbar-brand, .nav-link { color: var(--text-primary) !important; }
+        .nav-link:hover, .nav-link.active { color: var(--primary-color) !important; }
+        .navbar-toggler { border-color: var(--border-color); }
+        .navbar-toggler-icon { filter: invert(var(--is-dark, 0)); }
+        [data-theme="dark"] .navbar-toggler-icon { --is-dark: 1; }
+
+        .page-header {
+            background: var(--text-primary);
+            padding: 60px 0;
+            color: var(--bg-body);
+        }
+        
+        .team-member-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+        .team-member-card:hover {
+            transform: translateY(-10px);
+        }
+        .team-member-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--bg-body);
+            margin-top: -75px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .team-member-card .social-links a {
+            color: var(--text-muted-light);
+            transition: color 0.3s;
+        }
+        .team-member-card .social-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .form-control {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        .form-control:focus {
+             background-color: var(--bg-card);
+             color: var(--text-primary);
+             border-color: var(--primary-color);
+             box-shadow: 0 0 0 0.25rem rgba(255, 107, 107, 0.25);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        footer {
+            background-color: var(--text-primary);
+            color: var(--bg-body);
+        }
+        footer a {
+            color: var(--bg-body);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-utensils me-2" style="color: var(--primary-color);"></i>Campus Bites</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="all-vendors.html">All Vendors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="top-rated.html">Top Rated</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header text-center">
+        <div class="container">
+            <h1 class="display-4">About Us</h1>
+            <p class="lead">The story behind the #1 food guide for LPU students.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <!-- Our Mission Section -->
+        <section class="our-mission text-center my-5">
+            <h2>Our Mission</h2>
+            <p class="lead" style="color: var(--text-muted-light);">To make finding great food on campus easier than ever. We believe every student, especially freshers, should know where to find the best meals at the best prices. Campus Bites is a platform built by students, for students, to share honest reviews and discover hidden gems together.</p>
+        </section>
+
+        <hr style="border-color: var(--border-color);">
+
+        <!-- Meet the Team Section -->
+        <section class="meet-the-team text-center my-5">
+            <h2>Meet the Team</h2>
+            <div class="row g-4 mt-4">
+                <!-- Team Member 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-member-card p-4 text-center">
+                        <img src="https://placehold.co/150x150/FF6B6B/FFFFFF?text=LK" alt="Team Member">
+                        <h5 class="mt-3 mb-1">Lokesh Kumar</h5>
+                        <p style="color: var(--primary-color); font-weight: 500;">Founder & CEO</p>
+                        <p class="small" style="color: var(--text-muted-light);">A final-year CSE student who got tired of eating at the same place and decided to build a solution for everyone.</p>
+                        <div class="social-links fs-4">
+                            <a href="#" class="mx-2"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="mx-2"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="mx-2"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-member-card p-4 text-center">
+                        <img src="https://placehold.co/150x150/FFD166/2C3E50?text=PS" alt="Team Member">
+                        <h5 class="mt-3 mb-1">Priya Sharma</h5>
+                        <p style="color: var(--primary-color); font-weight: 500;">Lead Developer</p>
+                        <p class="small" style="color: var(--text-muted-light);">The coding wizard who turned caffeine into the functional, beautiful website you see before you.</p>
+                        <div class="social-links fs-4">
+                            <a href="#" class="mx-2"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="mx-2"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="mx-2"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-member-card p-4 text-center">
+                        <img src="https://placehold.co/150x150/4ECDC4/FFFFFF?text=RS" alt="Team Member">
+                        <h5 class="mt-3 mb-1">Rohan Singh</h5>
+                        <p style="color: var(--primary-color); font-weight: 500;">Marketing & Outreach</p>
+                        <p class="small" style="color: var(--text-muted-light);">The social butterfly who makes sure every student knows about Campus Bites and gets them to share reviews.</p>
+                        <div class="social-links fs-4">
+                            <a href="#" class="mx-2"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="mx-2"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="mx-2"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <hr style="border-color: var(--border-color);">
+
+        <!-- Contact Section -->
+        <section class="contact-us my-5">
+            <h2 class="text-center">Get in Touch</h2>
+            <p class="text-center" style="color: var(--text-muted-light);">Have a suggestion, a new stall to add, or just want to say hi? Drop us a line!</p>
+            <div class="row mt-4">
+                <div class="col-md-8 mx-auto">
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="py-5 mt-5">
+        <div class="container text-center">
+             <a class="navbar-brand" href="index.html" style="color: var(--bg-body);">
+                <i class="fas fa-utensils me-2"></i>Campus Bites
+            </a>
+            <p class="my-3">The #1 Food Guide for Lovely Professional University</p>
+            <p class="mb-0" style="color: var(--text-muted-light);">© 2024 Campus Bites.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- THEME LOADER ---
+        // This script runs on every page to apply the theme from localStorage.
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</body>
+</html>

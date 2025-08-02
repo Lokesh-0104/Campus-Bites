@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Rated - Campus Bites</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #FF6B6B;
+            --secondary-color: #FFD166;
+            
+            /* Light Theme */
+            --bg-body: #f9fafb;
+            --bg-card: #FFFFFF;
+            --text-primary: #2C3E50;
+            --text-muted-light: #6c757d;
+            --border-color: #dee2e6;
+            --navbar-bg: #FFFFFF;
+            --shadow-color: rgba(0,0,0,0.08);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme */
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-primary: #ECF0F1;
+            --text-muted-light: #a0a0a0;
+            --border-color: #444;
+            --navbar-bg: #1e1e1e;
+            --shadow-color: rgba(255,255,255,0.05);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar {
+            background-color: var(--navbar-bg) !important;
+            box-shadow: 0 2px 10px var(--shadow-color);
+        }
+        .navbar-brand, .nav-link { color: var(--text-primary) !important; }
+        .nav-link:hover, .nav-link.active { color: var(--primary-color) !important; }
+        .navbar-toggler { border-color: var(--border-color); }
+        .navbar-toggler-icon { filter: invert(var(--is-dark, 0)); }
+        [data-theme="dark"] .navbar-toggler-icon { --is-dark: 1; }
+
+        .page-header {
+            background: var(--text-primary);
+            padding: 60px 0;
+            color: var(--bg-body);
+        }
+
+        .vendor-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .vendor-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .vendor-card .card-img-top { height: 200px; object-fit: cover; }
+        .vendor-card .card-body { padding: 1.5rem; }
+        .vendor-card .card-title { color: var(--text-primary); }
+        .vendor-card .card-text { color: var(--text-muted-light); }
+        .rating .fa-star, .rating .fa-star-half-alt { color: var(--secondary-color); }
+        .rating .text-muted { color: var(--text-muted-light) !important; }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            border-radius: 50px;
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+        }
+        
+        footer {
+            background-color: var(--text-primary);
+            color: var(--bg-body);
+        }
+        footer a {
+            color: var(--bg-body);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-utensils me-2" style="color: var(--primary-color);"></i>Campus Bites
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="all-vendors.html">All Vendors</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="top-rated.html">Top Rated</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header text-center">
+        <div class="container">
+            <h1 class="display-4">Top Rated Vendors</h1>
+            <p class="lead">Discover the best food on campus based on student ratings.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <section id="top-rated-list">
+            <div id="vendor-list" class="row g-4">
+                <!-- JS will populate this area -->
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="py-5 mt-5">
+        <div class="container text-center">
+             <a class="navbar-brand" href="index.html" style="color: var(--bg-body);">
+                <i class="fas fa-utensils me-2"></i>Campus Bites
+            </a>
+            <p class="my-3">The #1 Food Guide for Lovely Professional University</p>
+            <p class="mb-0" style="color: var(--text-muted-light);">© 2024 Campus Bites.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // --- THEME LOADER ---
+        // This script runs on every page to apply the theme from localStorage.
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+
+        // --- PAGE SPECIFIC SCRIPT ---
+        const vendors = [
+            { id: 1, name: "Oven Express", location: "Near Uni Hospital", rating: 4.5, reviews: 120, image: "https://placehold.co/600x400/FF6B6B/FFFFFF?text=Oven+Express" },
+            { id: 2, name: "Tummy Charger", location: "Near BH1", rating: 4.0, reviews: 95, image: "https://placehold.co/600x400/FFD166/FFFFFF?text=Tummy+Charger" },
+            { id: 3, name: "Nand Juice", location: "Various Locations", rating: 4.8, reviews: 250, image: "https://placehold.co/600x400/4ECDC4/FFFFFF?text=Nand+Juice" },
+            { id: 4, name: "Shakes & Bites", location: "Near Food Court 1", rating: 4.2, reviews: 78, image: "https://placehold.co/600x400/45B7D1/FFFFFF?text=Shakes+%26+Bites" },
+            { id: 5, name: "Campus Cafe", location: "Academic Block 30", rating: 3.8, reviews: 55, image: "https://placehold.co/600x400/9B59B6/FFFFFF?text=Campus+Cafe" },
+            { id: 6, name: "Hot & Spicy", location: "Near BH4", rating: 4.6, reviews: 150, image: "https://placehold.co/600x400/E74C3C/FFFFFF?text=Hot+%26+Spicy" }
+        ];
+
+        function renderRatedVendors(vendorArray) {
+            const vendorListContainer = document.getElementById('vendor-list');
+            vendorListContainer.innerHTML = '';
+
+            vendorArray.forEach(vendor => {
+                const ratingStars = generateRatingStars(vendor.rating);
+                const vendorCardHTML = `
+                    <div class="col-lg-4 col-md-6">
+                        <div class="vendor-card">
+                            <img src="${vendor.image}" class="card-img-top" alt="${vendor.name}">
+                            <div class="card-body">
+                                <h5 class="card-title">${vendor.name}</h5>
+                                <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i>${vendor.location}</p>
+                                <div class="rating mb-3">
+                                    ${ratingStars}
+                                    <span class="text-muted ms-1">(${vendor.rating}/5)</span>
+                                </div>
+                                <a href="#" class="btn btn-outline-primary">View Menu & Reviews</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                vendorListContainer.innerHTML += vendorCardHTML;
+            });
+        }
+
+        function generateRatingStars(rating) {
+            let starsHTML = '';
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 !== 0;
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+
+            for (let i = 0; i < fullStars; i++) starsHTML += '<i class="fas fa-star"></i> ';
+            if (halfStar) starsHTML += '<i class="fas fa-star-half-alt"></i> ';
+            for (let i = 0; i < emptyStars; i++) starsHTML += '<i class="far fa-star"></i> ';
+            
+            return starsHTML.trim();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sortedByRating = [...vendors].sort((a, b) => b.rating - a.rating);
+            renderRatedVendors(sortedByRating);
+        });
+    </script>
+
+</body>
+</html>

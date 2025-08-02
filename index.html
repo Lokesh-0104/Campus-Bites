@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Bites - Your LPU Food Guide</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS (Animate on Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        /* --- Color Scheme Variables --- */
+        :root {
+            --primary-color: #FF6B6B;
+            --secondary-color: #FFD166;
+            --gold-color: #FFD700;
+            --silver-color: #C0C0C0;
+            --bronze-color: #CD7F32;
+
+            /* Light Theme */
+            --bg-body: #f9fafb;
+            --bg-card: #FFFFFF;
+            --text-primary: #2C3E50;
+            --text-muted-light: #6c757d;
+            --border-color: #dee2e6;
+            --navbar-bg: #FFFFFF;
+            --shadow-color: rgba(0,0,0,0.08);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme */
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-primary: #ECF0F1;
+            --text-muted-light: #a0a0a0;
+            --border-color: #444;
+            --navbar-bg: #1e1e1e;
+            --shadow-color: rgba(255,255,255,0.05);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            background-color: var(--navbar-bg) !important;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 2px 10px var(--shadow-color);
+        }
+
+        .navbar-brand, .nav-link {
+            color: var(--text-primary) !important;
+            transition: color 0.3s;
+        }
+        
+        .navbar-toggler {
+            border-color: var(--border-color);
+        }
+        .navbar-toggler-icon {
+            filter: invert(var(--is-dark, 0));
+        }
+        [data-theme="dark"] .navbar-toggler-icon {
+             --is-dark: 1;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+        
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+        }
+        .theme-switch-wrapper .form-check-input {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .theme-switch-wrapper .fa-sun, .theme-switch-wrapper .fa-moon {
+            color: var(--text-muted-light);
+            transition: color 0.3s ease;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), url('https://happenings.lpu.in/wp-content/uploads/2025/07/lpu-ranked-109th-world-university-innovation-2025.jpg') no-repeat center center;
+            background-size: cover;
+            padding: 120px 0;
+            color: #FFFFFF;
+            text-align: center;
+        }
+        
+        .hero-section h1 {
+            font-weight: 700;
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .search-form .form-control {
+            border-radius: 50px 0 0 50px;
+            padding: 15px 25px;
+            border: none;
+        }
+
+        .search-form .btn {
+            border-radius: 0 50px 50px 0;
+            padding: 15px 30px;
+            background-color: var(--primary-color);
+            border: none;
+            font-weight: 600;
+        }
+
+        /* --- Section Styling --- */
+        .section-title {
+            color: var(--text-primary);
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* --- Vendor Card --- */
+        .vendor-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            position: relative;
+        }
+
+        .vendor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow-color);
+        }
+        
+        .vendor-card .rank-badge {
+            position: absolute;
+            top: 15px;
+            left: -1px;
+            padding: 5px 20px 5px 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 0 50px 50px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+        .vendor-card.rank-1 .rank-badge { background-color: var(--gold-color); color: var(--text-primary);}
+        .vendor-card.rank-2 .rank-badge { background-color: var(--silver-color); color: var(--text-primary);}
+        .vendor-card.rank-3 .rank-badge { background-color: var(--bronze-color); color: #FFFFFF;}
+
+        .vendor-card .card-img-top { height: 200px; object-fit: cover; }
+        .vendor-card .card-body { padding: 25px; }
+        .vendor-card .card-title { font-weight: 600; color: var(--text-primary); }
+        .vendor-card .card-text { color: var(--text-muted-light); font-size: 0.9rem; }
+        .rating .fa-star, .rating .fa-star-half-alt { color: var(--secondary-color); }
+        .rating .text-muted { color: var(--text-muted-light) !important; }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            border-radius: 50px;
+            font-weight: 500;
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+        }
+        
+        #how-it-works {
+            background-color: var(--bg-card);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        .feature-box:hover .feature-icon { transform: scale(1.1); }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--text-primary);
+            color: var(--bg-body);
+        }
+        footer a {
+            color: var(--bg-body);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--secondary-color); }
+        footer .social-icons a { font-size: 1.5rem; margin: 0 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-body-tertiary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-utensils me-2" style="color: var(--primary-color);"></i>Campus Bites
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="all-vendors.html">All Vendors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="top-rated.html">Top Rated</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item d-flex align-items-center ms-lg-3 mt-2 mt-lg-0">
+                        <div class="theme-switch-wrapper">
+                            <i class="fas fa-sun me-2"></i>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="theme-toggle">
+                            </div>
+                            <i class="fas fa-moon"></i>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container" data-aos="fade-up">
+            <h1 class="display-4">Discover Your Next Favorite Meal at LPU</h1>
+            <p class="lead">The ultimate guide to food stalls and shops at Lovely Professional University, rated by students like you.</p>
+            <form class="search-form d-flex justify-content-center mt-4" onsubmit="return false;">
+                <div class="col-md-6 d-flex">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search for a dish or a stall...">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
+                </div>
+            </form>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5 py-5">
+        <!-- Best of the Week Section -->
+        <section id="best-of-week" class="mb-5">
+            <h2 class="section-title text-center">Best of the Week</h2>
+            <div id="best-of-week-list" class="row g-4"></div>
+        </section>
+        
+        <hr class="my-5" style="border-color: var(--border-color);">
+
+        <!-- All Stalls Section -->
+        <section id="all-stalls">
+            <h2 class="section-title text-center">Explore All Food Stalls</h2>
+            <div id="vendor-list" class="row g-4"></div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-5 mt-5 rounded-3 shadow-sm">
+            <h2 class="section-title text-center">Find Your Food in 3 Easy Steps</h2>
+            <div class="row text-center mt-5">
+                <div class="col-md-4 feature-box" data-aos="fade-right">
+                    <div class="feature-icon"><i class="fas fa-search-location"></i></div>
+                    <h4>Discover</h4>
+                    <p class="text-muted px-3">Search for stalls or browse our curated lists to find exactly what you're craving.</p>
+                </div>
+                <div class="col-md-4 feature-box" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-star-half-alt"></i></div>
+                    <h4>Rate & Review</h4>
+                    <p class="text-muted px-3">Share your experience. Rate the food, price, and service to help fellow students.</p>
+                </div>
+                <div class="col-md-4 feature-box" data-aos="fade-left">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h4>Help Freshers</h4>
+                    <p class="text-muted px-3">Your reviews become the ultimate guide for new students finding their way around LPU's food scene.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5">
+        <div class="container text-center">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-utensils me-2"></i>Campus Bites
+            </a>
+            <p class="my-3">The #1 Food Guide for Lovely Professional University</p>
+            <div class="social-icons mb-3">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="mb-0" style="color: var(--text-muted-light);">© 2024 Campus Bites. Made with <i class="fas fa-heart text-danger"></i> for LPU students.</p>
+        </div>
+    </footer>
+
+    <!-- "Coming Soon" Modal -->
+    <div class="modal fade" id="comingSoonModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background-color: var(--bg-card); color: var(--text-primary);">
+                <div class="modal-header" style="border-bottom-color: var(--border-color);">
+                    <h5 class="modal-title">Feature Coming Soon!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body"><p>We're working hard to bring this feature to you. Stay tuned!</p></div>
+                <div class="modal-footer" style="border-top-color: var(--border-color);">
+                    <button type="button" class="btn btn-primary" style="background-color: var(--primary-color); border-color: var(--primary-color);" data-bs-dismiss="modal">Got it!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // --- DATA SOURCE ---
+        const vendors = [
+            { id: 1, name: "Oven Express", location: "Near Uni Hospital", rating: 4.5, reviews: 120, image: "https://placehold.co/600x400/FF6B6B/FFFFFF?text=Oven+Express" },
+            { id: 2, name: "Tummy Charger", location: "Near BH1", rating: 4.0, reviews: 95, image: "https://placehold.co/600x400/FFD166/FFFFFF?text=Tummy+Charger" },
+            { id: 3, name: "Nand Juice", location: "Various Locations", rating: 4.8, reviews: 250, image: "https://placehold.co/600x400/4ECDC4/FFFFFF?text=Nand+Juice" },
+            { id: 4, name: "Shakes & Bites", location: "Near Food Court 1", rating: 4.2, reviews: 78, image: "https://placehold.co/600x400/45B7D1/FFFFFF?text=Shakes+%26+Bites" },
+            { id: 5, name: "Campus Cafe", location: "Academic Block 30", rating: 3.8, reviews: 55, image: "https://placehold.co/600x400/9B59B6/FFFFFF?text=Campus+Cafe" },
+            { id: 6, name: "Hot & Spicy", location: "Near BH4", rating: 4.6, reviews: 150, image: "https://placehold.co/600x400/E74C3C/FFFFFF?text=Hot+%26+Spicy" }
+        ];
+
+        // --- THEME TOGGLE LOGIC ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const docElement = document.documentElement;
+
+        const setAppTheme = (theme) => {
+            docElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            if (themeToggle) {
+                themeToggle.checked = theme === 'dark';
+            }
+        };
+
+        const toggleTheme = () => {
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            setAppTheme(newTheme);
+        };
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', toggleTheme);
+        }
+        
+        // --- CORE FUNCTIONS ---
+        const renderVendors = (containerId, vendorArray, options = {}) => {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (vendorArray.length === 0) {
+                container.innerHTML = `<div class="col-12 text-center"><p class="lead text-muted">No stalls found.</p></div>`;
+                return;
+            }
+
+            vendorArray.forEach((vendor, index) => {
+                const ratingStars = generateRatingStars(vendor.rating);
+                let rankBadge = '';
+                if (options.showRank) {
+                    const rank = index + 1;
+                    rankBadge = `<div class="rank-badge">#${rank}</div>`;
+                }
+                const aosDelay = options.showRank ? (index + 1) * 100 : 0;
+
+                const vendorCardHTML = `
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="${aosDelay}">
+                        <div class="vendor-card ${options.showRank ? `rank-${index + 1}` : ''}">
+                            ${rankBadge}
+                            <img src="${vendor.image}" class="card-img-top" alt="${vendor.name}">
+                            <div class="card-body">
+                                <h5 class="card-title">${vendor.name}</h5>
+                                <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i>${vendor.location}</p>
+                                <div class="rating mb-3">
+                                    ${ratingStars}
+                                    <span class="text-muted ms-1">(${vendor.rating}/5 from ${vendor.reviews} reviews)</span>
+                                </div>
+                                <a href="#" class="btn btn-outline-primary future-feature">View Menu & Reviews</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += vendorCardHTML;
+            });
+        };
+
+        const generateRatingStars = (rating) => {
+            let starsHTML = '';
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 !== 0;
+            for (let i = 0; i < fullStars; i++) starsHTML += '<i class="fas fa-star"></i> ';
+            if (halfStar) starsHTML += '<i class="fas fa-star-half-alt"></i> ';
+            for (let i = 0; i < 5 - fullStars - (halfStar ? 1 : 0); i++) starsHTML += '<i class="far fa-star"></i> ';
+            return starsHTML.trim();
+        };
+
+        // --- EVENT LISTENERS ---
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const filteredVendors = vendors.filter(v => v.name.toLowerCase().includes(searchTerm) || v.location.toLowerCase().includes(searchTerm));
+                renderVendors('vendor-list', filteredVendors);
+                AOS.refresh();
+                addModalListeners();
+            });
+        }
+
+        const comingSoonModal = new bootstrap.Modal(document.getElementById('comingSoonModal'));
+        const addModalListeners = () => {
+            document.querySelectorAll('.future-feature').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    comingSoonModal.show();
+                });
+            });
+        };
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial theme
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+            setAppTheme(theme);
+
+            // Render content
+            const sortedByReviews = [...vendors].sort((a, b) => b.reviews - a.reviews);
+            const top3Vendors = sortedByReviews.slice(0, 3);
+            
+            renderVendors('best-of-week-list', top3Vendors, { showRank: true });
+            renderVendors('vendor-list', vendors);
+            
+            AOS.init({ duration: 800, once: true });
+            addModalListeners();
+        });
+    </script>
+
+</body>
+</html>
